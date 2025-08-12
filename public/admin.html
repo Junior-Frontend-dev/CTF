@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin panel</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .ok { color: green; }
+    .err { color: red; }
+    pre.flag { background:#111; color:#0f0; padding:10px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <h1>Admin</h1>
+  <div id="status"></div>
+  <script>
+    (function(){
+      const status = document.getElementById('status');
+
+      const lsRole = localStorage.getItem('role') || null;
+
+      function getCookie(name) {
+        const pairs = document.cookie.split(';').map(s => s.trim()).filter(Boolean);
+        for (const p of pairs) {
+          const [k, ...rest] = p.split('=');
+          const v = rest.join('=');
+          if (k === name) return decodeURIComponent(v);
+        }
+        return null;
+      }
+
+      const cookieRole = getCookie('role');
+
+      if (lsRole === 'admin' && cookieRole === 'admin') {
+        const flag = 'CTF{localstorage_and_cookie_both_admin}';
+        status.innerHTML = '<p class="ok">Authentication passed. Here is your flag:</p>' +
+                           '<pre class="flag">' + flag + '</pre>';
+      } else {
+        let msg = '<p class="err">Permission denied.</p>';
+        status.innerHTML = msg;
+      }
+    })();
+  </script>
+</body>
+</html>

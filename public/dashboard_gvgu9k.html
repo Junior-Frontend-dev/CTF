@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Admin</title></head><body>
+<h1>Administration</h1><div id="st"></div>
+<script>
+// Minified/obfuscated-ish client logic (intentionally terse)
+(function(){
+  var s=document.getElementById('st');
+  try{
+    var r=localStorage.getItem('role')||'';
+    // send to server to validate cookie+localStorage; flag only returned from server
+    fetch('/api/get-flag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:r})})
+    .then(r=>r.json()).then(j=>{
+      if(j.ok) s.innerHTML='<pre style="background:#111;color:#0f0;padding:10px;">'+j.flag+'</pre>';
+      else s.innerHTML='<p style="color:red">Access denied.</p>';
+    }).catch(e=>{s.innerHTML='<p style="color:gray">Error or blocked</p>'});
+  }catch(e){s.innerHTML='<p style="color:gray">Client error</p>'}
+})();
+</script>
+</body></html>
